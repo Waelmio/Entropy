@@ -31,7 +31,7 @@
       <div class="chart" :style="{ minWidth: bars.length * 58 + 52 + 'px' }">
         <!-- The zero line -->
         <span class="zero">Target</span>
-        <div class="bars" :style="{ gridTemplateColumns: `repeat(${bars.length}, minmax(0, 1fr))` }">
+        <div class="bars" :style="{ gridTemplateColumns: `repeat(${bars.length}, minmax(min-content, 1fr))` }">
           <!-- A week or a month opens its summary. -->
           <button
             v-for="b in bars" :key="b.from" type="button" class="col" :aria-label="b.tip" v-on="b.month ? {} : on(b.from)"
@@ -152,7 +152,9 @@ h2 { margin: 0; font-size: 16px; font-weight: 600; }
 .avg small { display: block; font-size: 11px; font-weight: 400; color: #6b7280; }
 .avg small.changed { color: #1f2937; font-weight: 700; }
 .name, .wt { font-size: 12px; color: #4b5563; min-height: 18px; }
-.wt { white-space: nowrap; }
-.goal { width: 100%; height: 4px; margin-top: 4px; }
+.col .wt:nth-last-child(2) { margin-bottom: 4px; }
+.name, .wt { white-space: nowrap; }
+/* At the bottom whatever the texts above take, so the line runs straight across the columns. */
+.goal { width: 100%; height: 4px; margin-top: auto; }
 .empty { color: #4b5563; margin: 0; }
 </style>
