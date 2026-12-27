@@ -73,6 +73,8 @@ Controllers are thin. All statistics live in `Stats/`:
 Vue 3 + Pinia. No statistic is computed in the frontend; it formats what `/api/stats/*` returns.
 - `stores/app.ts`: settings, local `today`, and `version`; every mutation calls `refresh()` and views refetch via `composables/useAsyncData.ts`.
 - `stores/logSheet.ts` + `components/daylog/LogSheet.vue`: the single log dialog (full screen below 640 px). Its data is one request per week (`/api/stats/log-week`), kept in `stores/logWeeks.ts` until anything changes (`composables/useKeyedCache.ts`, also behind `stores/calendarMonths.ts`, which preloads the months around the one shown). The sheet's hint and week strip are the only figures computed in the UI (on request, `utils/saving.ts`).
+- Installable web app: `public/manifest.webmanifest` and `public/icons/` (dark icon); `logo.svg` (favicon and header) follows light or dark mode. No service worker, so nothing works offline.
+- `api/session.ts`: a 401 can only come from a login proxy (Authelia); reading then reloads the page to sign in, saving shows an error.
 - `components/settings/`: `IntegrationsSection` (in Settings, also handles the return from the provider), `SyncPeriodModal` (review of a period; `utils/syncReview.ts`).
 - `components/ui/`: `Tile`, `TileRow`, `StatusChip`, `InfoTip`, `Modal`, `ErrorNote`, `Skeleton`, `OwedBar` (spare, paid back, owed), `Meter`, `HoverCard` (with `composables/useHoverCard.ts`).
 - `components/summary/`: week and month summaries (shared frame, cards and chart); `components/cards/`: the day and week hover cards.

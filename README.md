@@ -55,6 +55,7 @@ make test-frontend # Frontend only (Vitest)
 - TDEE estimation via linear regression on logged weight and calorie data
 - Weight history chart
 - User settings: height, preferred unit, TDEE
+- Installable on a phone or desktop from the browser menu (needs HTTPS and a connection to the server)
 - Integrations:
   - Import calories and weight from FatSecret: every 12 hours, on demand, or over a period with a day-by-day review
 

@@ -1,7 +1,13 @@
 <template>
   <header class="bar">
     <div class="inner">
-      <RouterLink to="/" class="brand">WeightTracker</RouterLink>
+      <RouterLink to="/" class="brand">
+        <img src="/logo.svg" alt="" width="40" height="40" />
+        <span>
+          Entropy
+          <span class="tagline">Entropy is Calories</span>
+        </span>
+      </RouterLink>
       <nav aria-label="Main">
         <RouterLink to="/" class="link" exact-active-class="active">Dashboard</RouterLink>
         <RouterLink to="/history" class="link" active-class="active">History</RouterLink>
@@ -24,7 +30,8 @@ const sheet = useLogSheetStore()
 <style scoped>
 .bar { background: #fff; border-bottom: 1px solid #e5e7eb; }
 .inner { max-width: 960px; margin: 0 auto; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; }
-.brand { font-size: 18px; font-weight: 600; color: #1f2937; text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 18px; line-height: 1.2; font-weight: 600; color: #1f2937; text-decoration: none; }
+.tagline { display: block; font-size: 13px; font-weight: 400; color: #4b5563; }
 nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
 .link { color: #4b5563; text-decoration: none; padding: 12px 0; }
 .link:hover { color: #111827; }
