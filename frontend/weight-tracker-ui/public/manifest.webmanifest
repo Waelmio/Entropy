@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Entropy",
   "short_name": "Entropy",
-  "description": "Entropy is Calories. Daily weight and calories, with goals and recommendations.",
+  "description": "Because Entropy is Calory. Daily weight and calories, with goals and recommendations.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

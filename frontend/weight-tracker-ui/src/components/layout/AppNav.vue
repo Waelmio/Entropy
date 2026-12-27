@@ -5,7 +5,7 @@
         <img src="/logo.svg" alt="" width="40" height="40" />
         <span>
           Entropy
-          <span class="tagline">Entropy is Calories</span>
+          <span class="tagline">Because Entropy is Calory</span>
         </span>
       </RouterLink>
       <nav aria-label="Main">
