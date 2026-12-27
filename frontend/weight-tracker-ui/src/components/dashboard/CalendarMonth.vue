@@ -32,6 +32,7 @@
         >
           <span v-if="d.startColor" class="band left" :style="{ background: d.startColor }" />
           <span v-if="d.endColor" class="band right" :class="{ dashed: d.dashed }" :style="d.dashed ? { borderColor: d.endColor } : { background: d.endColor }" />
+          <span v-if="d.cheat" class="fold" :class="{ today: d.isToday }" />
           <span class="top" :style="{ fontSize: d.inMonth ? '14px' : '12px' }">{{ d.number }}<span v-if="d.of" class="wide of">{{ d.of }}</span></span>
           <Skeleton v-if="!data" width="50%" height="12px" style="margin-top: 4px" />
           <span class="mid">{{ d.mid }}</span>
@@ -53,6 +54,7 @@
       <li><i :style="{ background: STATUS_COLORS.over.solid }" />Over, owed</li>
       <li><i class="stripes" />Logged ahead</li>
       <li><i class="dash" />Recommended</li>
+      <li><i class="corner" />Cheat day</li>
       <li v-for="g in shownGoals" :key="g.number"><i class="gl" :style="{ background: goalColor(g.number) }" />Goal {{ g.number }}</li>
     </ul>
   </section>
@@ -182,13 +184,14 @@ function dayCell(date: string) {
   const end = goals.value.find((g) => g.end === date)
   const dated = goals.value.find((g) => g.goalDate === date)
   return {
-    date, inMonth,
+    date, inMonth, isToday,
     // Days of the neighbouring months carry their month, where there is room: "26 Oct".
     number: n, of: inMonth ? '' : MONTHS[Number(date.slice(5, 7)) - 1],
     mid: logged ? kcal(d!.calories) : d?.recommended != null ? kcal(d.recommended) : past ? 'no log' : '',
     sign, sub, suffix,
     recommended: !logged && !isToday && d?.recommended != null,
     ahead: !!d?.loggedAhead,
+    cheat: !!d?.isCheatDay,
     bar: logged && d!.owed && d!.paidBack ? Math.round((d!.paidBack / (d!.paidBack + d!.owed)) * 100) : null,
     startColor: start ? goalColor(start.number) : null,
     endColor: end ? goalColor(end.number) : dated ? goalColor(dated.number) : null,
@@ -268,11 +271,16 @@ button:focus-visible { outline: 2px solid #0284c7; outline-offset: 2px; }
 .band.left { left: -1px; border-radius: 8px 0 0 8px; box-shadow: 3px 0 0 #fff; }
 .band.right { right: -1px; border-radius: 0 8px 8px 0; box-shadow: -3px 0 0 #fff; }
 .band.dashed { width: 0; border-right: 4px dashed; }
+/* Cheat day: a folded corner, inside today's border and beside a goal band. */
+.fold { position: absolute; top: -1px; right: -1px; width: 14px; height: 14px; border-top-right-radius: 8px; background: #f97316; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.fold.today { top: 0; right: 0; border-top-right-radius: 6px; }
+.band.right + .fold { right: 7px; border-top-right-radius: 0; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: #4b5563; list-style: none; margin: 0; padding: 0; }
 .legend li { display: inline-flex; align-items: center; gap: 6px; }
 .legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
 .legend i.dash { background: #fff; border: 1px dashed #6b7280; }
 .legend i.stripes { background: repeating-linear-gradient(135deg, #973c00 0 2px, #fef3c6 2px 5px); }
+.legend i.corner { background: linear-gradient(45deg, #e5e7eb 50%, #f97316 50%); }
 .legend i.gl { width: 5px; border-radius: 1px; }
 /* Narrow screens: the same layout, a little tighter. */
 @media (max-width: 639px) {
@@ -290,5 +298,6 @@ button:focus-visible { outline: 2px solid #0284c7; outline-offset: 2px; }
   .narrow { display: inline; }
   .paid { left: 4px; right: 4px; bottom: 3px; height: 3px; }
   .band { width: 3px; }
+  .band.right + .fold { right: 5px; }
 }
 </style>
