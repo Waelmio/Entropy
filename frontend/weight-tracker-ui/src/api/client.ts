@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { reloadToSignIn } from './session'
 
 /** Readable message from a ProblemDetails body, a plain string body, or the transport error. */
 export function errorMessage(err: any): string {
@@ -18,12 +19,21 @@ export function errorMessage(err: any): string {
 
 const client = axios.create({
   baseURL: '/api',
-  headers: { 'Content-Type': 'application/json' },
+  // X-Requested-With: a login proxy then answers 401 instead of redirecting the call to its login page.
+  headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
 })
 
 client.interceptors.response.use(
   (res) => res,
   (err) => {
+    if (err?.response?.status === 401) {
+      // Reload only when reading: after a failed save, what was typed stays on screen.
+      const reading = err.config?.method === 'get'
+      if (reading) reloadToSignIn()
+      return Promise.reject(new Error(reading
+        ? 'Your session has expired. Reopen the app to sign in again.'
+        : 'Your session has expired, so this was not saved. Reopen the app to sign in again.'))
+    }
     return Promise.reject(new Error(errorMessage(err)))
   },
 )

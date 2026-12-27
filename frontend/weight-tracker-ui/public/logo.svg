@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<style>
+.bg{fill:#0c4a6e}.bar{fill:#38bdf8}.over{fill:#fbbf24}.gap{stroke:#0c4a6e}.line{stroke:#fff}.dot{fill:#fff}
+@media (prefers-color-scheme: light){.bg{fill:#e0f2fe}.bar{fill:#0284c7}.over{fill:#f59e0b}.gap{stroke:#e0f2fe}.line{stroke:#10b981}.dot{fill:#10b981}}
+</style>
+<rect class="bg" width="512" height="512" rx="112"/>
+<g class="bar">
+<rect x="106" y="250" width="46" height="134" rx="12"/>
+<rect x="168" y="142" width="46" height="242" rx="12"/>
+<rect x="230" y="214" width="46" height="170" rx="12"/>
+<rect x="292" y="184" width="46" height="200" rx="12"/>
+<rect x="354" y="296" width="46" height="88" rx="12"/>
+</g>
+<clipPath id="over">
+<path d="M0 0V176H100L178 250L246 206L377 292H512V0z"/>
+</clipPath>
+<g class="over" clip-path="url(#over)">
+<rect x="106" y="250" width="46" height="134" rx="12"/>
+<rect x="168" y="142" width="46" height="242" rx="12"/>
+<rect x="230" y="214" width="46" height="170" rx="12"/>
+<rect x="292" y="184" width="46" height="200" rx="12"/>
+<rect x="354" y="296" width="46" height="88" rx="12"/>
+</g>
+<g fill="none" stroke-linejoin="round">
+<path d="M100 176L178 250L246 206L377 292" class="gap" stroke-width="42"/>
+<path d="M100 176L178 250L246 206L377 292" class="line" stroke-width="22" stroke-linecap="round"/>
+</g>
+<circle cx="377" cy="292" r="36" class="dot gap" stroke-width="12"/>
+</svg>
