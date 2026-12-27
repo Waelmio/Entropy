@@ -1,6 +1,25 @@
-# Weight Loss Tracker
+<p align="center">
+  <img src="./frontend/weight-tracker-ui/public/icons/icon-192.png" width="80" height="80" alt="Entropy logo" />
+</p>
 
-A personal weight loss tracking app with a C# .NET backend and Vue 3 frontend.
+<h1 align="center">Entropy</h1>
+
+<p align="center">Because Entropy is Calory</p>
+
+<p align="center">
+  <a href="#running-the-app"><strong>Run it</strong></a> ·
+  <a href="#features">Features</a> ·
+  <a href="#environment-variables">Configuration</a> ·
+  <a href="./docs/API.md">API</a>
+</p>
+
+<p align="center">
+  <img src="./.github/readme/hero.webp" width="100%" alt="The Entropy dashboard in a browser window, with calories left today, calories owed, weight and the calendar, next to the same dashboard on a phone" />
+</p>
+
+A self-hosted app to track your weight and calories. Your calorie target is met on average: a day over it is paid back by the days under it.
+
+Built with a C# .NET backend and a Vue 3 frontend.
 
 ## Running the app
 
