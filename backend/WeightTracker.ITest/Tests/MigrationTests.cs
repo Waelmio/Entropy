@@ -108,8 +108,7 @@ public class MigrationTests_Sqlite : MigrationTestsBase, IDisposable
 
 public class MigrationTests_Postgres : MigrationTestsBase, IAsyncLifetime
 {
-    private readonly PostgreSqlContainer _container = new PostgreSqlBuilder()
-        .WithImage("postgres:17-alpine").WithDatabase("migration_itest").WithUsername("postgres").WithPassword("postgres").Build();
+    private readonly PostgreSqlContainer _container = new PostgreSqlBuilder("postgres:17-alpine").WithDatabase("migration_itest").WithUsername("postgres").WithPassword("postgres").Build();
 
     public Task InitializeAsync() => _container.StartAsync();
     public Task DisposeAsync() => _container.DisposeAsync().AsTask();

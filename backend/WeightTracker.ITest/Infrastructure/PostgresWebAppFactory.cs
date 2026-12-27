@@ -6,8 +6,7 @@ namespace WeightTracker.ITest.Infrastructure;
 
 public class PostgresWebAppFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
-    private readonly PostgreSqlContainer _container = new PostgreSqlBuilder()
-        .WithImage("postgres:17-alpine")
+    private readonly PostgreSqlContainer _container = new PostgreSqlBuilder("postgres:17-alpine")
         .WithDatabase("weighttracker_itest")
         .WithUsername("postgres")
         .WithPassword("postgres")
